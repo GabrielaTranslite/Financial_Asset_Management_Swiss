@@ -1,0 +1,583 @@
+{
+  "datasets": [
+    {
+      "name": "7d4b56ec",
+      "displayName": "Portfolio Overview Insights Summary",
+      "queryLines": [
+        "SELECT\n",
+        "  *\n",
+        "FROM\n",
+        "  workspace.gold.portfolio_summary"
+      ]
+    },
+    {
+      "name": "93d2be81",
+      "displayName": "Display Top 5 Holdings by Value",
+      "queryLines": [
+        "SELECT\n",
+        "  source_bank,\n",
+        "  asset_name,\n",
+        "  sector,\n",
+        "  instrument,\n",
+        "  total_quantity,\n",
+        "  total_value_chf,\n",
+        "  ultimate_parent,\n",
+        "  asset_class\n",
+        "FROM\n",
+        "  workspace.gold.portfolio_summary\n",
+        "ORDER BY\n",
+        "  total_value_chf DESC"
+      ]
+    },
+    {
+      "name": "73c2d4e8",
+      "displayName": "health quality assessment report dataset",
+      "queryLines": [
+        "SELECT * FROM gold.quality_health_report"
+      ]
+    },
+    {
+      "name": "7c62f90e",
+      "displayName": "Display Top 5 Holdings by Value",
+      "queryLines": [
+        "SELECT\n",
+        "  source_bank,\n",
+        "  asset_name,\n",
+        "  sector,\n",
+        "  instrument,\n",
+        "  total_quantity,\n",
+        "  total_value_chf,\n",
+        "  ultimate_parent,\n",
+        "  asset_class\n",
+        "FROM\n",
+        "  workspace.gold.portfolio_summary\n",
+        "ORDER BY\n",
+        "  total_value_chf DESC"
+      ]
+    },
+    {
+      "name": "a5963b85",
+      "displayName": "Display Top 5 Holdings by Value",
+      "queryLines": [
+        "SELECT\n",
+        "  source_bank,\n",
+        "  asset_name,\n",
+        "  sector,\n",
+        "  instrument,\n",
+        "  total_quantity,\n",
+        "  total_value_chf,\n",
+        "  ultimate_parent,\n",
+        "  asset_class\n",
+        "FROM\n",
+        "  workspace.gold.portfolio_summary\n",
+        "ORDER BY\n",
+        "  total_value_chf DESC"
+      ]
+    },
+    {
+      "name": "4fa3f2c5",
+      "displayName": "Cell 12",
+      "queryLines": [
+        "-- Top 5 Holdings by Total Value\n",
+        "SELECT\n",
+        "  source_bank,\n",
+        "  asset_name,\n",
+        "  sector,\n",
+        "  instrument,\n",
+        "  total_quantity,\n",
+        "  total_value_chf,\n",
+        "  ultimate_parent,\n",
+        "  asset_class\n",
+        "FROM\n",
+        "  workspace.gold.portfolio_summary\n",
+        "ORDER BY\n",
+        "  total_value_chf DESC\n",
+        "LIMIT 5;"
+      ]
+    },
+    {
+      "name": "9b46d248",
+      "displayName": "Gold Portfolio Summary",
+      "queryLines": [
+        "SELECT \n",
+        "    source_bank,\n",
+        "    asset_name,\n",
+        "    sector,\n",
+        "    instrument,\n",
+        "    total_quantity,\n",
+        "    total_value_chf,\n",
+        "    ultimate_parent,\n",
+        "    asset_class\n",
+        "FROM gold.portfolio_summary\n",
+        "ORDER BY total_value_chf DESC"
+      ]
+    },
+    {
+      "name": "7ffeeaa7",
+      "displayName": "Gold Portfolio Summary",
+      "queryLines": [
+        "SELECT \n",
+        "    source_bank,\n",
+        "    asset_name,\n",
+        "    sector,\n",
+        "    instrument,\n",
+        "    total_quantity,\n",
+        "    total_value_chf,\n",
+        "    ultimate_parent,\n",
+        "    asset_class\n",
+        "FROM gold.portfolio_summary\n",
+        "ORDER BY total_value_chf DESC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "d03ce369",
+      "displayName": "Dashboard1",
+      "layout": [
+        {
+          "widget": {
+            "name": "0a1805e3",
+            "queries": [
+              {
+                "name": "7ac2db571bd84674bb208fd5e29b97f8",
+                "query": {
+                  "datasetName": "93d2be81",
+                  "fields": [
+                    {
+                      "name": "asset_class",
+                      "expression": "`asset_class`"
+                    },
+                    {
+                      "name": "column_688fee31246",
+                      "expression": "SUM(`total_value_chf`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 0,
+              "viz_spec": {
+                "display_name": "Exposure by Asset Class",
+                "viz_type": "CHART",
+                "serialized_options": "{\"isAggregationOn\":true,\"series\":{\"error_y\":{\"type\":\"data\",\"visible\":true},\"stacking\":null},\"coefficient\":1,\"yAxis\":[{\"type\":\"-\"},{\"opposite\":true,\"type\":\"-\"}],\"columnConfigurationMap\":{\"x\":{\"column\":\"asset_class\",\"id\":\"column_688fee31244\"},\"y\":[{\"column\":\"total_value_chf\",\"id\":\"column_688fee31246\",\"transform\":\"SUM\"}]},\"alignYAxesAtZero\":true,\"direction\":{\"type\":\"counterclockwise\"},\"swappedAxes\":false,\"percentFormat\":\"0[.]00%\",\"textFormat\":\"\",\"legend\":{\"traceorder\":\"normal\"},\"globalSeriesType\":\"pie\",\"version\":2,\"sizemode\":\"diameter\",\"seriesOptions\":{\"column_688fee31246\":{\"name\":\"Exposure by Asset Class\",\"type\":\"pie\",\"yAxis\":0}},\"error_y\":{\"type\":\"data\",\"visible\":true},\"sortX\":true,\"showDataLabels\":true,\"missingValuesAsZero\":true,\"useAggregationsUi\":true,\"numberFormat\":\"0,0.[00000]\",\"dateTimeFormat\":\"DD/MM/YYYY HH:mm\",\"sortY\":true,\"valuesOptions\":{},\"xAxis\":{\"labels\":{\"enabled\":true},\"type\":\"-\"}}",
+                "query_name": "7ac2db571bd84674bb208fd5e29b97f8"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "cb6db5fd",
+            "queries": [
+              {
+                "name": "7ac2db571bd84674bb208fd5e29b97f8",
+                "query": {
+                  "datasetName": "93d2be81",
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 0,
+              "viz_spec": {
+                "display_name": "Portfolio Value by Sector",
+                "viz_type": "CHART",
+                "serialized_options": "{\"isAggregationOn\":false,\"series\":{\"error_y\":{\"type\":\"data\",\"visible\":true},\"stacking\":null},\"coefficient\":1,\"yAxis\":[{\"type\":\"-\"},{\"opposite\":true,\"type\":\"-\"}],\"columnConfigurationMap\":{\"x\":{\"column\":\"sector\",\"id\":\"column_xq9b0c5i45s\"},\"y\":[{\"column\":\"total_value_chf\",\"id\":\"column_rhvo3b0u87e\"}]},\"alignYAxesAtZero\":true,\"direction\":{\"type\":\"counterclockwise\"},\"swappedAxes\":false,\"percentFormat\":\"0[.]00%\",\"textFormat\":\"\",\"legend\":{\"traceorder\":\"normal\"},\"globalSeriesType\":\"pie\",\"version\":2,\"sizemode\":\"diameter\",\"seriesOptions\":{\"column_rhvo3b0u87e\":{\"name\":\"Total Value (CHF)\",\"type\":\"pie\",\"yAxis\":0}},\"error_y\":{\"type\":\"data\",\"visible\":true},\"sortX\":true,\"showDataLabels\":true,\"missingValuesAsZero\":true,\"useAggregationsUi\":false,\"numberFormat\":\"0,0.[00000]\",\"sortY\":true,\"valuesOptions\":{},\"xAxis\":{\"labels\":{\"enabled\":true},\"type\":\"-\"}}",
+                "query_name": "7ac2db571bd84674bb208fd5e29b97f8"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 16,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "c65c35d7",
+            "queries": [
+              {
+                "name": "dashboards/01f13bf31e371467896f152f3e4126e9/datasets/7ac2db571bd84674bb208fd5e29b97f8_source_bank",
+                "query": {
+                  "datasetName": "7d4b56ec",
+                  "fields": [
+                    {
+                      "name": "source_bank",
+                      "expression": "`source_bank`"
+                    },
+                    {
+                      "name": "source_bank_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Source Bank",
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "source_bank",
+                    "queryName": "dashboards/01f13bf31e371467896f152f3e4126e9/datasets/7ac2db571bd84674bb208fd5e29b97f8_source_bank"
+                  }
+                ]
+              }
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "light": "#E3EEFF"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "0231c4db",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# <span style=\"text-align:center;display:block;\">Portfolio Exposure & Data Quality Monitoring Dashboard</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "a96eb560",
+            "queries": [
+              {
+                "name": "0c6205076e584fba82053c195b6c6657",
+                "query": {
+                  "datasetName": "73c2d4e8",
+                  "fields": [
+                    {
+                      "name": "source_bank",
+                      "expression": "`source_bank`"
+                    },
+                    {
+                      "name": "column_688fee31259",
+                      "expression": "SUM(`transaction_count`)"
+                    },
+                    {
+                      "name": "rejection_reason",
+                      "expression": "`rejection_reason`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 0,
+              "viz_spec": {
+                "display_name": "Error Types by Bank",
+                "viz_type": "CHART",
+                "serialized_options": "{\"isAggregationOn\":true,\"series\":{\"error_y\":{\"type\":\"data\",\"visible\":true},\"stacking\":\"stack\"},\"coefficient\":1,\"yAxis\":[{\"title\":{\"text\":\"Number of Transactions\"},\"type\":\"-\"},{\"opposite\":true,\"type\":\"-\"}],\"columnConfigurationMap\":{\"series\":{\"column\":\"rejection_reason\",\"id\":\"column_688fee31266\"},\"x\":{\"column\":\"source_bank\",\"id\":\"column_688fee31257\"},\"y\":[{\"column\":\"transaction_count\",\"id\":\"column_688fee31259\",\"transform\":\"SUM\"}]},\"alignYAxesAtZero\":true,\"direction\":{\"type\":\"counterclockwise\"},\"swappedAxes\":false,\"percentFormat\":\"0[.]00%\",\"textFormat\":\"\",\"legend\":{\"traceorder\":\"normal\"},\"globalSeriesType\":\"column\",\"version\":2,\"sizemode\":\"diameter\",\"seriesOptions\":{\"column_688fee31259\":{\"type\":\"column\",\"yAxis\":0}},\"error_y\":{\"type\":\"data\",\"visible\":true},\"sortX\":true,\"showDataLabels\":false,\"missingValuesAsZero\":true,\"useAggregationsUi\":true,\"numberFormat\":\"0,0.[00000]\",\"dateTimeFormat\":\"DD/MM/YYYY HH:mm\",\"sortY\":true,\"valuesOptions\":{},\"xAxis\":{\"labels\":{\"enabled\":true},\"title\":{\"text\":\"Bank Name\"},\"type\":\"-\"}}",
+                "query_name": "0c6205076e584fba82053c195b6c6657"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "2c633cf3",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## **Data Quality** Control"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 22,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "896da67e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4fa3f2c5",
+                  "fields": [
+                    {
+                      "name": "sum(total_value_chf)",
+                      "expression": "SUM(`total_value_chf`)"
+                    },
+                    {
+                      "name": "ultimate_parent",
+                      "expression": "`ultimate_parent`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Top 3 Holdings",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_value_chf)",
+                  "axis": {
+                    "title": "Total Value in CHF"
+                  },
+                  "displayName": "Total Value in CHF",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "ultimate_parent",
+                  "axis": {
+                    "title": "Parent Company"
+                  },
+                  "displayName": "Parent Company",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "cee85615",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9b46d248",
+                  "fields": [
+                    {
+                      "name": "asset_class",
+                      "expression": "`asset_class`"
+                    },
+                    {
+                      "name": "sum(total_value_chf)",
+                      "expression": "SUM(`total_value_chf`)"
+                    },
+                    {
+                      "name": "ultimate_parent",
+                      "expression": "`ultimate_parent`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Exposure by Asset",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(total_value_chf)",
+                  "axis": {
+                    "title": "Total Value in CHF"
+                  },
+                  "displayName": "Total Value in CHF",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "ultimate_parent",
+                  "axis": {
+                    "title": "Parent Company"
+                  },
+                  "displayName": "Parent Company",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "asset_class",
+                  "displayName": "Asset Class",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 10,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "b0c15143",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7ffeeaa7",
+                  "fields": [
+                    {
+                      "name": "sector",
+                      "expression": "`sector`"
+                    },
+                    {
+                      "name": "source_bank",
+                      "expression": "`source_bank`"
+                    },
+                    {
+                      "name": "sum(total_value_chf)",
+                      "expression": "SUM(`total_value_chf`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Exposure per Bank",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "stack"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "source_bank",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_value_chf)",
+                  "axis": {
+                    "title": "Total Value in CHF"
+                  },
+                  "displayName": "Total Value in CHF",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "sector",
+                  "legend": {
+                    "position": "right"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "29e9c723",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 16px;\">Multi-source portfolio consolidation using medallion architecture (Bronze → Silver → Gold) to ingest, validate, and analyze 500K transactions from three Swiss banks. Monitoring of CHF 8.1B in holdings across equities and fixed income, with automated data quality checks tracking 13K rejected records.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
