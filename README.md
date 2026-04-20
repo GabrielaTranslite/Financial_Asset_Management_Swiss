@@ -1,8 +1,8 @@
-# Swiss Multi-Custodian Portfolio Data Quality Project
+# Multi-Source Financial Portfolio Pipeline
 
 ## Executive Summary
 
-Medallion architecture pipeline consolidating 500K transactions from UBS, Credit Suisse, and NeoBank into a unified portfolio view (CHF 8.1B). Automated validation with real-time data quality monitoring and hierarchical exposure analysis.
+Medallion architecture pipeline consolidating 500K transactions from UBS, Credit Suisse, and NeoBank into a unified portfolio view (CHF 8.1B). Automated validation with batch data quality monitoring and hierarchical exposure analysis.
 
 ---
 
@@ -16,7 +16,7 @@ Swiss Asset Managers face **Data Fragmentation** across multiple custodian banks
 * **NeoBank**: Nested JSON structures requiring specialized parsing
 
 ### The Solution
-This project implements a **Data Hub** that acts as a Multi-Custodian Aggregation layer, translating heterogeneous custodian feeds into a single, standardized **Golden Record**. The system processes 500K transactions representing CHF 8.1 billion in assets under management (AUM), demonstrating scalability for large-scale Independent Asset Management (IAM) operations.
+This project implements a **Data Hub** that acts as a Multi-Custodian Aggregation layer, translating heterogeneous custodian feeds into a single, standardized **Golden Record**. The system processes 500K transactions representing CHF 8.1 billion in assets under management (AUM), demonstrating scalability for large-scale Asset Management & Investment Banking operations.
 
 ---
 
@@ -44,7 +44,7 @@ This project implements a **Data Hub** that acts as a Multi-Custodian Aggregatio
   is_valid (boolean), rejection_reason (string)
   ```
 * **Non-Destructive Validation Strategy**:
-  > **Insight**: "In wealth management, dropping data is a risk. I implemented a Flagging Strategy. If a 1-million CHF trade is missing a ticker, we don't delete it; we flag it for the operations team. This prevents 'Missing Cash' errors in accounting."
+  > **Insight**: In wealth management, dropping data is a risk. I implemented a Flagging Strategy. If a 1-million CHF trade is missing a ticker, we don't delete it; we flag it for the operations team. This prevents 'Missing Cash' errors in accounting.
   
   * NULL ticker → Flagged: "ERR: MISSING TICKER"
   * Negative/zero quantity → Flagged: "ERR: INVALID VOLUME"
@@ -84,12 +84,15 @@ This project implements a **Data Hub** that acts as a Multi-Custodian Aggregatio
 ### 1. Value-at-Risk (VaR) Data Quality Dashboard
 > **Insight**: I created a specific dashboard for Data Quality Health. It doesn't just show 'how many' rows are broken, but 'how much money' is tied up in those broken rows. This allows managers to prioritize fixing high-value errors first.
 
+![Asset Management Dashboard - Portfolio Analytics](Asset_Management_Dashboard.png)
+*Figure 2: Interactive dashboard showing portfolio exposure by bank, asset class, parent company, and data quality metrics*
+
 **Dashboard Widgets**:
 * **Exposure per Bank**: Bar chart showing total portfolio value by custodian
 * **Portfolio by Parent Company**: Hierarchical risk aggregation (8 parent entities)
 * **Exposure by Asset Class**: Pie chart comparing Equities vs Fixed Income
 * **Error Types by Bank**: Tracks rejection reasons by source
-* **Top 3 Holdings**: Largest positions for concentration risk monitoring
+* **Top 5 Holdings**: Largest positions for concentration risk monitoring
 
 ### 2. AUM Scalability Testing
 > **Insight**: The pipeline was tested with 500k records, simulating a multi-billion CHF portfolio. This demonstrates the scalability of the Spark engine for large-scale Asset Management operations.
@@ -146,7 +149,7 @@ This project implements a **Data Hub** that acts as a Multi-Custodian Aggregatio
 1. **Bronze Notebooks**: Generate synthetic custodian data (UBS, Credit Suisse, NeoBank)
 2. **Silver Notebook**: Validation, standardization, union logic
 3. **Gold Notebook**: Metadata enrichment, aggregation, analytics views
-4. **Dashboard**: Real-time monitoring with 6 datasets, 9 widgets
+4. **Dashboard**: Batch-processed quality audits with 6 widgets.
 
 ### Technology Stack
 * **Storage**: Delta Lake (ACID transactions, time travel)
@@ -162,6 +165,7 @@ This project implements a **Data Hub** that acts as a Multi-Custodian Aggregatio
 ✅ Demonstrated with 3 Swiss banks (UBS, Credit Suisse, NeoBank)  
 ✅ Handles heterogeneous data formats (CSV, JSON, nested structures)  
 ✅ Scalable to 500K+ transactions
+✅ Applicable to any fragmented multi-source financial data (Market Data, ERP feeds, Transaction logs)
 
 ### Security Master / Metadata Lookup
 ✅ Resolves ticker/ISIN mismatches  
@@ -234,7 +238,8 @@ Portfolio_Data_Quality_Project/
 
 **Gabriela Janiszewska**  
 Data Engineer | Databricks Specialist  
-Focus: Wealth Management Data Pipelines, Multi-Custodian Aggregation
+Focus: Wealth Management Data Pipelines, Multi-Custodian Aggregation  
+E-mail: [gabrielajaniszewska@translite.pl](mailto:gabrielajaniszewska@translite.pl)
 
 ---
 

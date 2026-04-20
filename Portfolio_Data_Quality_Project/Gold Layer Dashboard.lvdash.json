@@ -193,7 +193,7 @@
           },
           "position": {
             "x": 0,
-            "y": 10,
+            "y": 11,
             "width": 6,
             "height": 6
           }
@@ -222,7 +222,7 @@
           },
           "position": {
             "x": 6,
-            "y": 10,
+            "y": 11,
             "width": 6,
             "height": 6
           }
@@ -272,8 +272,8 @@
             }
           },
           "position": {
-            "x": 0,
-            "y": 3,
+            "x": 8,
+            "y": 0,
             "width": 4,
             "height": 1
           }
@@ -290,7 +290,7 @@
           "position": {
             "x": 0,
             "y": 0,
-            "width": 12,
+            "width": 8,
             "height": 1
           }
         },
@@ -332,7 +332,7 @@
           },
           "position": {
             "x": 6,
-            "y": 17,
+            "y": 19,
             "width": 6,
             "height": 5
           }
@@ -348,7 +348,7 @@
           },
           "position": {
             "x": 0,
-            "y": 16,
+            "y": 18,
             "width": 12,
             "height": 1
           }
@@ -419,7 +419,7 @@
           },
           "position": {
             "x": 6,
-            "y": 4,
+            "y": 3,
             "width": 6,
             "height": 6
           }
@@ -494,7 +494,7 @@
           },
           "position": {
             "x": 0,
-            "y": 4,
+            "y": 3,
             "width": 6,
             "height": 6
           }
@@ -504,7 +504,7 @@
             "name": "29e9c723",
             "multilineTextboxSpec": {
               "lines": [
-                "<span style=\"font-size: 16px;\">Multi-source portfolio consolidation using medallion architecture (Bronze → Silver → Gold) to ingest, validate, and analyze 500K transactions from three Swiss banks. Monitoring of CHF 8.1B in holdings across equities and fixed income, with automated data quality checks tracking 13K rejected records.</span>"
+                "<span style=\"font-size: 18px;\">Multi-source portfolio consolidation using medallion architecture (Bronze → Silver → Gold) to ingest, validate, and analyze 500K transactions from three Swiss banks. Monitoring of CHF 8.1B in holdings across equities and fixed income, with automated data quality checks tracking 13K rejected records.</span>"
               ]
             }
           },
@@ -577,9 +577,73 @@
           },
           "position": {
             "x": 0,
-            "y": 17,
+            "y": 19,
             "width": 6,
             "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "311957f0",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 16px;\">**Custodian Exposure:**</span><span style=\"font-size: 16px;\"> Highlighting a 76% AUM concentration in Credit Suisse legacy portfolios.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "b82cab48",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 16px;\">**Top 5 Group Exposures:&#32;** </span><span style=\"font-size: 16px;\">Aggregated market value across all custodians. The chart identifies major holdings in Swiss Blue Chips and Government Bonds, while flagging CHF 687M in unmapped instruments for manual reconciliation.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 9,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "6ae10e41",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 16px;\">**Asset & Sector Allocation:&#32;** </span><span style=\"font-size: 16px;\">Monitoring the balance between Growth (Equity) and Stability (Bonds). This view allows the Asset Manager to verify that the portfolio's sectoral weights (led by Financials and Healthcare) align with the client’s risk appetite and investment mandate.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "392f3617",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 16px;\">**Automated Data Audit & Exception Management:**</span><span style=\"font-size: 16px;\"> A real-time overview of the non-destructive validation layer. By calculating the Stuck Value in CHF, the pipeline allows the operations team to prioritize manual remediation for high-value breaks, ensuring that CHF 687.2M in unreconsolidated assets are investigated with priority.</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 12,
+            "height": 1
           }
         }
       ],
