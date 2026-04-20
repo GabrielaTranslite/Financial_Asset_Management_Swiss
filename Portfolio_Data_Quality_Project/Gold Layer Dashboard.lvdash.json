@@ -128,6 +128,30 @@
         "FROM gold.portfolio_summary\n",
         "ORDER BY total_value_chf DESC"
       ]
+    },
+    {
+      "name": "52630842",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "SELECT * FROM gold.quality_health_report"
+      ]
+    },
+    {
+      "name": "63584668",
+      "displayName": "Quality Health Report - Sorted by Stuck Value",
+      "queryLines": [
+        "SELECT\n",
+        "  source_bank,\n",
+        "  txn_id,\n",
+        "  rejection_reason,\n",
+        "  transaction_count,\n",
+        "  estimated_stuck_value_chf\n",
+        "FROM\n",
+        "  gold.quality_health_report\n",
+        "ORDER BY\n",
+        "  estimated_stuck_value_chf DESC\n",
+        "LIMIT 10"
+      ]
     }
   ],
   "pages": [
@@ -198,7 +222,7 @@
           },
           "position": {
             "x": 6,
-            "y": 16,
+            "y": 10,
             "width": 6,
             "height": 6
           }
@@ -307,10 +331,10 @@
             }
           },
           "position": {
-            "x": 0,
-            "y": 23,
-            "width": 12,
-            "height": 6
+            "x": 6,
+            "y": 17,
+            "width": 6,
+            "height": 5
           }
         },
         {
@@ -324,7 +348,7 @@
           },
           "position": {
             "x": 0,
-            "y": 22,
+            "y": 16,
             "width": 12,
             "height": 1
           }
@@ -337,75 +361,6 @@
                 "name": "main_query",
                 "query": {
                   "datasetName": "4fa3f2c5",
-                  "fields": [
-                    {
-                      "name": "sum(total_value_chf)",
-                      "expression": "SUM(`total_value_chf`)"
-                    },
-                    {
-                      "name": "ultimate_parent",
-                      "expression": "`ultimate_parent`"
-                    }
-                  ],
-                  "disaggregated": false
-                }
-              }
-            ],
-            "spec": {
-              "version": 3,
-              "frame": {
-                "title": "Top 3 Holdings",
-                "showTitle": true
-              },
-              "mark": {
-                "layout": "group"
-              },
-              "widgetType": "bar",
-              "encodings": {
-                "x": {
-                  "fieldName": "sum(total_value_chf)",
-                  "axis": {
-                    "title": "Total Value in CHF"
-                  },
-                  "displayName": "Total Value in CHF",
-                  "scale": {
-                    "type": "quantitative"
-                  }
-                },
-                "y": {
-                  "fieldName": "ultimate_parent",
-                  "axis": {
-                    "title": "Parent Company"
-                  },
-                  "displayName": "Parent Company",
-                  "scale": {
-                    "type": "categorical",
-                    "sort": {
-                      "by": "x-reversed"
-                    }
-                  }
-                },
-                "label": {
-                  "show": true
-                }
-              }
-            }
-          },
-          "position": {
-            "x": 0,
-            "y": 16,
-            "width": 6,
-            "height": 6
-          }
-        },
-        {
-          "widget": {
-            "name": "cee85615",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "datasetName": "9b46d248",
                   "fields": [
                     {
                       "name": "asset_class",
@@ -427,19 +382,13 @@
             "spec": {
               "version": 3,
               "frame": {
-                "title": "Exposure by Asset",
+                "title": "Top 5 Holdings",
                 "showTitle": true
-              },
-              "mark": {
-                "layout": "group"
               },
               "widgetType": "bar",
               "encodings": {
                 "x": {
                   "fieldName": "sum(total_value_chf)",
-                  "axis": {
-                    "title": "Total Value in CHF"
-                  },
                   "displayName": "Total Value in CHF",
                   "scale": {
                     "type": "quantitative"
@@ -447,33 +396,30 @@
                 },
                 "y": {
                   "fieldName": "ultimate_parent",
-                  "axis": {
-                    "title": "Parent Company"
-                  },
                   "displayName": "Parent Company",
                   "scale": {
-                    "type": "categorical",
-                    "sort": {
-                      "by": "x-reversed"
-                    }
+                    "type": "categorical"
                   }
                 },
                 "color": {
                   "fieldName": "asset_class",
+                  "legend": {
+                    "position": "right"
+                  },
                   "displayName": "Asset Class",
                   "scale": {
                     "type": "categorical"
                   }
                 },
                 "label": {
-                  "show": false
+                  "show": true
                 }
               }
             }
           },
           "position": {
             "x": 6,
-            "y": 10,
+            "y": 4,
             "width": 6,
             "height": 6
           }
@@ -549,7 +495,7 @@
           "position": {
             "x": 0,
             "y": 4,
-            "width": 12,
+            "width": 6,
             "height": 6
           }
         },
@@ -567,6 +513,73 @@
             "y": 1,
             "width": 12,
             "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "3ab26aec",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "63584668",
+                  "fields": [
+                    {
+                      "name": "source_bank",
+                      "expression": "`source_bank`"
+                    },
+                    {
+                      "name": "txn_id",
+                      "expression": "`txn_id`"
+                    },
+                    {
+                      "name": "estimated_stuck_value_chf",
+                      "expression": "`estimated_stuck_value_chf`"
+                    },
+                    {
+                      "name": "rejection_reason",
+                      "expression": "`rejection_reason`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "title": "Highest Stuck Values",
+                "showTitle": true
+              },
+              "rowsPerPage": 5,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "source_bank",
+                    "displayName": "Bank"
+                  },
+                  {
+                    "fieldName": "txn_id",
+                    "displayName": "Transaction ID"
+                  },
+                  {
+                    "fieldName": "estimated_stuck_value_chf",
+                    "displayName": "Stuck Value (CHF)"
+                  },
+                  {
+                    "fieldName": "rejection_reason",
+                    "displayName": "Rejection Reason"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 5
           }
         }
       ],

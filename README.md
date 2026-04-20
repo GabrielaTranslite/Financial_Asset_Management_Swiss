@@ -24,6 +24,9 @@ This project implements a **Data Hub** that acts as a Multi-Custodian Aggregatio
 
 ### Three-Layer Design
 
+![Medallion Architecture - Multi-Custodian Portfolio Pipeline](Asset%20Management%20Graph.png)
+*Figure 1: End-to-end data flow from raw custodian feeds (Bronze) through validation (Silver) to analytics-ready aggregates (Gold)*
+
 #### **Bronze Layer** (Raw Ingestion)
 * **Purpose**: Capture raw custodian data exactly as received, preserving original formats
 * **Sources**: 
@@ -238,4 +241,3 @@ Focus: Wealth Management Data Pipelines, Multi-Custodian Aggregation
 ## 📝 License
 
 This project is a demonstration of medallion architecture principles for portfolio management data pipelines.
-
